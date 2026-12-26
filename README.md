@@ -147,11 +147,18 @@ RAID-Analyzer/
 
 This project simulates disk operations using software-based time delays. Actual hardware performance may differ depending on disk technology, RAID controllers, caching, and operating system scheduling.
 
-## Author
+## Team Members
 
-**Amr Khaled**
+This project was developed collaboratively by a team of Computer Science students at Benha National University.
 
-Computer Science Student  
-Benha National University
+- Amr Emad
+- Amr Khaled El-Fahl
+- Amr Khaled Sayed
+- Ziad Wael
+- Mohamed Khaled El-Fahl
+- Mohamed Hatem
 
-[GitHub Profile](https://github.com/amrKhaled-sayed)
+## University
+
+**Benha National University**  
+Faculty of Computer Science
