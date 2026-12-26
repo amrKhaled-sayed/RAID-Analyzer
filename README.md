@@ -1,67 +1,157 @@
-# Library Management System
+# RAID Analyzer
 
-A C++ console application for managing a library's books and users, built around three modules: book management, user interaction, and borrowing tracking.
+A Python-based interactive application that simulates and compares different RAID configurations in terms of data reliability, storage performance, and I/O operations.
 
 ## Features
 
-- Add, search, and display books by ID or title
-- Register and display users
-- Borrow and return books, linked to the specific user who borrowed them
-- Prevents borrowing a book that is already unavailable
-- Prevents duplicate book IDs or titles
+- Compare No RAID, RAID 1, and RAID 6.
+- Handle missing sensor data using mean imputation.
+- Calculate data reliability and disk failure probabilities.
+- Simulate parallel disk operations using multithreading.
+- Measure read time, write time, and average IOPS.
+- Visualize results using interactive web-based reports and charts.
 
-## Data Structures Used
+## Technologies Used
 
-| Requirement | Structure | Reason |
-|---|---|---|
-| Store books ordered by ID | `map<int, Book>` | Red-Black tree — keeps books sorted by ID with O(log n) operations |
-| Look up a book by title | `unordered_map<string, int>` | Hash table — average O(1) lookup, no ordering needed |
-| Look up a user by ID | `unordered_map<int, User>` | Hash table — average O(1) lookup |
-| Track who borrowed which book | `map<int, int>` | Maps book ID to the borrowing user's ID |
+- **Python** – Core programming language.
+- **Gradio** – Interactive web interface.
+- **NumPy** – Numerical calculations.
+- **Pandas** – Data processing and CSV handling.
+- **Matplotlib** – Data visualization.
+- **Threading** – Parallel disk operation simulation.
 
-## OOP Principles
+## RAID Comparison
 
-- **Encapsulation** — `LibrarySystem`'s internal containers are private; everything goes through its public methods
-- **Separation of concerns** — `Book`, `User`, and `LibrarySystem` each live in their own header/source pair
+| Feature | No RAID | RAID 1 | RAID 6 |
+|---------|---------|--------|--------|
+| Number of Disks | 1 | 2 | 4 |
+| Write I/O Operations | 1 | 2 | 6 |
+| Fault Tolerance | 0 disks | 1 disk | 2 disks |
+| Redundancy | None | Mirroring | Dual Parity |
+| Storage Efficiency | 100% | 50% | 50% |
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/amrKhaled-sayed/RAID-Analyzer.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd RAID-Analyzer
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the application
+
+```bash
+python raid_analyzer.py
+```
+
+Open the local URL displayed in your terminal.
+
+## How It Works
+
+1. Upload a CSV file containing sensor readings.
+2. Detect and replace missing values with column averages.
+3. Select a RAID configuration or compare all configurations.
+4. Simulate disk read and write operations.
+5. Calculate reliability and performance metrics.
+6. Display the results through charts and a detailed report.
+
+## Mathematical Model
+
+The simulation assumes an independent disk failure probability of 5%.
+
+### No RAID
+
+$$R = 1 - P$$
+
+### RAID 1
+
+$$R = 1 - P^2$$
+
+### RAID 6
+
+$$R = 1 - 4P^3(1-P) - P^4$$
+
+Where **P** represents the probability of a single disk failure.
+
+### Theoretical Reliability
+
+| RAID Level | Reliability |
+|------------|-------------|
+| No RAID | 95% |
+| RAID 1 | 99.75% |
+| RAID 6 | 99.951875% |
+
+The application multiplies these probabilities by the percentage of originally recorded sensor readings to calculate the final reliability score.
+
+## Performance Simulation
+
+The application uses multithreading to simulate multiple disks operating simultaneously.
+
+- Disk I/O latency: 2 milliseconds
+- Logical operations per test: 200
+- One thread per disk
+
+### IOPS Calculation
+
+$$IOPS = \frac{Total\ Operations}{Execution\ Time}$$
+
+The final average IOPS is calculated using both read and write performance.
+
+## Dataset
+
+The included dataset contains temperature and humidity sensor readings.
+
+Example:
+
+```csv
+timestamp,temperature,humidity
+2026-01-01 00:00:00,26.04,69.63
+2026-01-01 01:00:00,27.46,71.16
+2026-01-01 02:00:00,25.99,46.48
+```
+
+Custom CSV files must contain `temperature` and `humidity` columns.
 
 ## Project Structure
 
-```
-LibraryManagementSystem/
-├── Book.h / Book.cpp
-├── User.h / User.cpp
-├── LibrarySystem.h / LibrarySystem.cpp
-├── main.cpp
-└── CMakeLists.txt
-```
-
-## Build & Run
-
-```bash
-mkdir build && cd build
-cmake ..
-make
-./LibraryManagementSystem
+```text
+RAID-Analyzer/
+├── raid_analyzer.py
+├── sensor_readings.csv
+├── requirements.txt
+└── README.md
 ```
 
-Or open the project directly in CLion and press Run.
+## Learning Objectives
 
-## Menu Options
+- Understanding RAID architectures.
+- Exploring fault tolerance and data redundancy.
+- Applying multithreading and parallel computing.
+- Analyzing storage system performance.
+- Handling missing data.
+- Visualizing and interpreting experimental results.
 
-1. Display all books
-2. Add a book
-3. Search for a book by ID
-4. Search for a book by title
-5. Add a user
-6. Display all users
-7. Borrow a book by ID
-8. Borrow a book by title
-9. Return a book by ID
-10. Return a book by title
-11. Exit
+## Limitations
 
-## Possible Extensions
+This project simulates disk operations using software-based time delays. Actual hardware performance may differ depending on disk technology, RAID controllers, caching, and operating system scheduling.
 
-- Persist data to a file instead of in-memory storage
-- Add due dates and overdue fine calculation
-- Add book categories with subclassing (e.g. `EBook`, `PrintedBook`)
+## Author
+
+**Amr Khaled**
+
+Computer Science Student  
+Benha National University
+
+[GitHub Profile](https://github.com/amrKhaled-sayed)
